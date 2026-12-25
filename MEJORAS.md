@@ -33,10 +33,14 @@ Notas para más adelante. Nada de esto está implementado.
   abajo que 0 a 0.
 - **Arreglo:** estimar P(ganar el partido) para cada marcador y decidir con eso.
 
-## 4. Revisar la curva de cantar
+## 4. Curva de cantar: dejarla como está hasta probarla
 
 - **Dónde:** `cantaProbFor` en `src/ai.js`.
-- **Problema:** la curva está puesta a mano. Con 0,5 puntos de EV en contra
-  todavía canta ~22% de las veces.
-- **Arreglo:** probar una pendiente más empinada con `test/simulate.js`. Regala
-  menos puntos, pero es algo más predecible.
+- **Decisión:** por ahora no se cambia. Una curva suave hace que el rival saque
+  menos información de las cartas de la máquina cuando canta o se calla.
+- **Duda abierta:** puede estar pagando de más por esconderse. Con 0,5 puntos de
+  EV en contra todavía canta ~22% de las veces, y cada una cuesta medio punto
+  según su propia cuenta. Mezclar cuando las opciones están parejas es casi gratis.
+- **Cómo probarlo:** comparar la curva actual con una más empinada contra un
+  rival que se adapte a la frecuencia con que cantan. Enfrentarlas entre sí no
+  alcanza, porque ninguna aprende de la otra.
